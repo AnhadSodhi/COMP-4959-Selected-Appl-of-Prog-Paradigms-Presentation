@@ -1,0 +1,5 @@
+(executable
+ (name server)
+ (public_name backend)
+ (package backend)
+ (libraries dream yojson sqlite3))

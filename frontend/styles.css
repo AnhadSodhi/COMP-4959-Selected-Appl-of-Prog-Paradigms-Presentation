@@ -1,0 +1,96 @@
+/* Global */
+:root {
+	--bg: #ffffff;
+	--text: #222;
+	--muted: #f9f9f9;
+	--border: #ddd;
+	--accent: #4CAF50; /* search button */
+	--accent-2: #2196F3; /* add button */
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+	padding: 20px;
+}
+
+.title {
+	text-align: center;
+}
+
+.two-col {
+	display: flex;
+	gap: 40px;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.column {
+	flex: 1;
+}
+
+.field {
+	margin-bottom: 20px;
+}
+
+.label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: bold;
+}
+
+.input,
+.textarea {
+	width: 100%;
+	padding: 10px;
+	font-size: 16px;
+	border: 2px solid var(--border);
+	border-radius: 4px;
+	background: #f2f2f2; /* light gray inputs */
+	color: var(--text);
+}
+
+.textarea {
+	min-height: 100px;
+	resize: vertical;
+}
+
+.btn {
+	padding: 10px 20px;
+	font-size: 16px;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.btn-search {
+	background-color: var(--accent);
+}
+
+.btn-add {
+	background-color: var(--accent-2);
+}
+
+.result-box {
+	margin-top: 20px;
+	padding: 15px;
+	background-color: var(--muted); /* keep result boxes light */
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	min-height: 100px;
+}
+
+.result-box.small {
+	min-height: 50px;
+}
+
+.section-title {
+	margin: 0 0 10px 0;
+}

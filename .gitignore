@@ -1,0 +1,48 @@
+# OCaml / Dune
+_build/
+*.install
+*.merlin
+.merlin
+*.annot
+*.cmo
+*.cma
+*.cmi
+*.cmx
+*.cmxa
+*.cmxs
+*.cmt
+*.cmti
+*.o
+*.a
+*.so
+*.native
+*.byte
+dune-project.lock
+
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
+dictionary.db
+
+# Elm
+elm-stuff/
+elm.js
+# Keep elm.json - it's your dependency manifest
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+log
+
+# OS
+Thumbs.db
+
+how_to_run.txt
