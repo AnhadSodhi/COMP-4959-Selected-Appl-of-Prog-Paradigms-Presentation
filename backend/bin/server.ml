@@ -16,11 +16,11 @@ module DB = struct
   
   let get_definition word = 
     let stmt = 
-      Sqlite3.prepare db 
+      Sqlite3.prepare db (* compile query to bytecode *)
         "SELECT definition FROM dictionary WHERE word = ?"
     in 
-    let finalize () = ignore (Sqlite3.finalize stmt) in (* ignore is the same as semicolon *)
-    Fun.protect (* runs an operation with a cleanup function that runs even if it fails *)
+    let finalize () = ignore (Sqlite3.finalize stmt) in (* finalize() = free(), ignore is the same as semicolon *)
+    Fun.protect (* runs operation with a cleanup function even if it fails, like try/finally *)
       ~finally:finalize
       (fun () ->
         match Sqlite3.bind stmt 1 (Sqlite3.Data.TEXT word) with (* inject the word into the sql query *)
@@ -28,12 +28,12 @@ module DB = struct
             failwith
               (Printf.sprintf "SQLite bind error: %s" (Sqlite3.Rc.to_string rc))
         | _ -> (
-            match Sqlite3.step stmt with (* perform one 'part' of the sql statement *)
+            match Sqlite3.step stmt with (* iterate through results (rows returned) *)
             | Sqlite3.Rc.ROW -> (
-                match Sqlite3.column stmt 0 with (* fill in the column value *)
+                match Sqlite3.column stmt 0 with (* get value from column *)
                 | Sqlite3.Data.TEXT s -> Some s
                 | _ -> None)
-            | Sqlite3.Rc.DONE -> None
+            | Sqlite3.Rc.DONE -> None (* word not found *)
             | rc ->
                 failwith
                   (Printf.sprintf "SQLite step error: %s"
